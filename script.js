@@ -216,6 +216,7 @@ function init() {
   renderLearning();
   bindEvents();
   observeReveals();
+  renderPractitionerGuides();
 }
 
 init();
