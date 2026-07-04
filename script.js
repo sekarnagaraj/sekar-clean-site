@@ -47,22 +47,22 @@ function renderPractitionerGuides() {
     return;
   }
 
-  if (!siteData.practitionerGuides || siteData.practitionerGuides.length === 0) {
+  if (!data.practitionerGuides || data.practitionerGuides.length === 0) {
     grid.innerHTML = "";
     return;
   }
 
-  grid.innerHTML = siteData.practitionerGuides
+  grid.innerHTML = data.practitionerGuides
     .map(
       (guide) => `
         <article class="blog-card reveal">
           <div class="blog-meta">
-            <span>${guide.category}</span>
+            <span>${escapeHtml(guide.category)}</span>
           </div>
-          <h3>${guide.title}</h3>
-          <p>${guide.summary}</p>
-          <div class="tag-row">
-            ${guide.tags.map((tag) => `<span>${tag}</span>`).join("")}
+          <h3>${escapeHtml(guide.title)}</h3>
+          <p>${escapeHtml(guide.summary)}</p>
+          <div class="tech-row">
+            ${guide.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}
           </div>
           <a class="btn primary" href="${guide.link}" target="_blank" rel="noopener">
             View Practitioner Guide
@@ -71,6 +71,8 @@ function renderPractitionerGuides() {
       `
     )
     .join("");
+
+  observeReveals();
 }
 
 function renderProjects() {
