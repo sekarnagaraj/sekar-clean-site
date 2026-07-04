@@ -40,21 +40,32 @@ function matches(text, query) {
 }
 
 function renderPractitionerGuides() {
-  const grid = document.getElementById("practitionerGuidesGrid");
-  if (!grid || !siteData.practitionerGuides) return;
+  const grid = document.getElementById("practitioner-guides-grid");
+
+  if (!grid) {
+    console.warn("Practitioner guides grid not found");
+    return;
+  }
+
+  if (!siteData.practitionerGuides || siteData.practitionerGuides.length === 0) {
+    grid.innerHTML = "";
+    return;
+  }
 
   grid.innerHTML = siteData.practitionerGuides
     .map(
       (guide) => `
-        <article class="card">
-          <span class="tag">${guide.category}</span>
+        <article class="blog-card reveal">
+          <div class="blog-meta">
+            <span>${guide.category}</span>
+          </div>
           <h3>${guide.title}</h3>
           <p>${guide.summary}</p>
-          <div class="tags">
+          <div class="tag-row">
             ${guide.tags.map((tag) => `<span>${tag}</span>`).join("")}
           </div>
-          <a class="btn" href="${guide.link}" target="_blank" rel="noopener">
-            View Guide
+          <a class="btn primary" href="${guide.link}" target="_blank" rel="noopener">
+            View Practitioner Guide
           </a>
         </article>
       `
