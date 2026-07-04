@@ -931,5 +931,15 @@ const portfolioData = {
         "Product technology validation and feedback loops"
       ]
     }
-  ]
+  ],
+  practitionerGuides: [
+  {
+    title: "DP-700 Practitioner Guide",
+    category: "Microsoft Fabric",
+    summary:
+      "A practical guide for data engineers preparing for DP-700 with real-world Microsoft Fabric implementation patterns covering Lakehouse, Warehouse, pipelines, governance, monitoring and deployment thinking.",
+    tags: ["Microsoft Fabric", "DP-700", "Data Engineering", "Lakehouse", "Warehouse"],
+    link: "/docs/dp700-practitioner-guide.pdf"
+  }
+]
 };
