@@ -877,7 +877,8 @@ const portfolioData = {
         "PySpark and Delta table processing",
         "Dataflows, pipelines and notebooks",
         "Monitoring Hub, Query Insights and DMVs",
-        "Security, governance and DP-700 scenario thinking"
+        "Security, governance and DP-700 scenario thinking",
+        "DP-700 Practitioner Guide: /docs/dp700-practitioner-guide.pdf"
       ]
     },
     {
