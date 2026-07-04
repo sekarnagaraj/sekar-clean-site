@@ -877,8 +877,7 @@ const portfolioData = {
         "PySpark and Delta table processing",
         "Dataflows, pipelines and notebooks",
         "Monitoring Hub, Query Insights and DMVs",
-        "Security, governance and DP-700 scenario thinking",
-        "DP-700 Practitioner Guide: /docs/dp_700_practitioner_exam_readiness_notes.pdf"
+        "Security, governance and DP-700 scenario thinking"
       ]
     },
     {
@@ -939,7 +938,7 @@ const portfolioData = {
     summary:
       "A practical guide for data engineers preparing for DP-700 with real-world Microsoft Fabric implementation patterns covering Lakehouse, Warehouse, pipelines, governance, monitoring and deployment thinking.",
     tags: ["Microsoft Fabric", "DP-700", "Data Engineering", "Lakehouse", "Warehouse"],
-    link: "/docs/dp700-practitioner-guide.pdf"
+    link: "/docs/dp_700_practitioner_exam_readiness_notes.pdf"
   }
 ]
 };
