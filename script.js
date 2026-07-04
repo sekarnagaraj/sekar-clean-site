@@ -39,6 +39,29 @@ function matches(text, query) {
   return text.toLowerCase().includes(query.trim().toLowerCase());
 }
 
+function renderPractitionerGuides() {
+  const grid = document.getElementById("practitionerGuidesGrid");
+  if (!grid || !siteData.practitionerGuides) return;
+
+  grid.innerHTML = siteData.practitionerGuides
+    .map(
+      (guide) => `
+        <article class="card">
+          <span class="tag">${guide.category}</span>
+          <h3>${guide.title}</h3>
+          <p>${guide.summary}</p>
+          <div class="tags">
+            ${guide.tags.map((tag) => `<span>${tag}</span>`).join("")}
+          </div>
+          <a class="btn" href="${guide.link}" target="_blank" rel="noopener">
+            View Guide
+          </a>
+        </article>
+      `
+    )
+    .join("");
+}
+
 function renderProjects() {
   const query = $('#project-search').value || '';
   const category = $('#project-filter').value;
