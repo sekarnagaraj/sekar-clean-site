@@ -878,7 +878,7 @@ const portfolioData = {
         "Dataflows, pipelines and notebooks",
         "Monitoring Hub, Query Insights and DMVs",
         "Security, governance and DP-700 scenario thinking",
-        "DP-700 Practitioner Guide: /docs/dp700-practitioner-guide.pdf"
+        "DP-700 Practitioner Guide: /docs/dp_700_practitioner_exam_readiness_notes.pdf"
       ]
     },
     {
