@@ -214,9 +214,9 @@ function init() {
   renderArchitectures();
   renderBlogs();
   renderLearning();
+  renderPractitionerGuides();
   bindEvents();
   observeReveals();
-  renderPractitionerGuides();
 }
 
 init();
