@@ -125,7 +125,14 @@ function renderBlogs() {
 }
 
 function renderLearning() {
-  $('#learning-grid').innerHTML = data.learningNotes.map((note, index) => `
+  const grid = document.getElementById("learning-grid");
+
+  if (!grid) {
+    console.warn("Learning grid not found");
+    return;
+  }
+
+  grid.innerHTML = data.learningNotes.map((note, index) => `
     <article class="learning-card reveal ${index % 3 === 1 ? 'delay-1' : index % 3 === 2 ? 'delay-2' : ''}">
       <h3>${escapeHtml(note.title)}</h3>
       <ul>${note.items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
