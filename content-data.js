@@ -536,6 +536,28 @@ const portfolioData = {
   ],
   "blogs": [
     {
+      "id": "trustdrill-chaos-data-engineering-ai",
+      "title": "TrustDrill: Where Chaos Engineering Meets Data Engineering for AI",
+      "category": "AI & Copilot Platforms",
+      "date": "2026-12-29",
+      "summary": "A product concept for testing how an AI web feature behaves when data goes stale, schemas change, retrieval fails or dependencies time out. A practical MVP, integration design and release criteria.",
+      "tags": [
+        "Chaos Engineering",
+        "Data Engineering",
+        "AI Resilience",
+        "Product Thinking",
+        "RAG",
+        "Data Quality"
+      ],
+      "url": "/trustdrill-chaos-data-engineering-ai.html",
+      "body": [
+        "An AI feature can be available while giving the wrong answer. TrustDrill is a proposed integration layer that connects data quality checks, controlled failure experiments and AI behavior evaluation.",
+        "Start with a read-only RAG support assistant in staging. Replay representative questions with expired sources, broken schemas, empty retrieval and dependency timeouts.",
+        "Capture source and model versions, compare baseline and experiment behavior, and publish evidence for release decisions. The aim is to verify trustworthy answers and safe fallbacks under defined failures.",
+        "This is a product concept. The full article includes a concrete MVP, an integration architecture, example acceptance criteria, adoption hypotheses and engineering references."
+      ]
+    },
+    {
       "id": "enterprise-ai-copilots-architecture",
       "title": "Enterprise AI Copilots Need Architecture, Not Just Prompts",
       "category": "AI & Copilot Platforms",

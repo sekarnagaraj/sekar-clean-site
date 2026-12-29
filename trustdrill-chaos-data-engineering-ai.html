@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrustDrill: Chaos Engineering Meets Data Engineering for AI | Sekar Nagaraj</title>
+  <meta name="description" content="A product concept for testing how AI web features behave when data goes stale, schemas change, retrieval fails, or APIs time out. Includes an integration design, MVP and release criteria.">
+  <meta name="author" content="Sekar Nagaraj">
+  <link rel="canonical" href="https://sekar-nagaraj-technical-portfolio.vercel.app/trustdrill-chaos-data-engineering-ai.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="TrustDrill: Chaos Engineering Meets Data Engineering for AI">
+  <meta property="og:description" content="Your AI feature is online. Can users trust its answer? A practical product idea for testing the whole path from data to decision.">
+  <meta property="og:url" content="https://sekar-nagaraj-technical-portfolio.vercel.app/trustdrill-chaos-data-engineering-ai.html">
+  <meta property="article:published_time" content="2026-12-29">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .article-shell{width:min(100% - 40px,920px);margin:auto;padding-bottom:48px}
+    .article-nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
+    .article-nav a{font-size:1rem;color:#bae6fd}.article-nav strong{color:var(--text)}
+    .article-header{padding:60px 0 32px}.article-kicker{color:#67e8f9;letter-spacing:.09em;text-transform:uppercase;font-size:.9rem;font-weight:700}
+    .article-header h1{font-size:clamp(2.25rem,5.5vw,3.65rem);line-height:1.12;letter-spacing:-.045em;margin:18px 0 22px}
+    .article-deck{font-size:1.25rem;color:#c7d2e1;max-width:750px}.article-meta{font-size:.95rem;color:var(--muted);margin:20px 0}
+    .concept-note{padding:16px 20px;border:1px solid rgba(56,189,248,.3);border-radius:16px;background:rgba(56,189,248,.07);color:#cbd5e1;font-size:1rem}
+    .article-body{font-size:1.08rem;line-height:1.8;color:#cbd5e1}.article-body section{margin:42px 0}.article-body h2{font-size:clamp(1.55rem,3vw,2rem);line-height:1.25;color:var(--text);margin:0 0 18px;letter-spacing:-.025em}
+    .article-body h3{font-size:1.15rem;color:#e5edf8;margin:24px 0 8px}.article-body p{margin:16px 0}.article-body strong{color:#f1f5f9}.article-body a{color:#7dd3fc;text-decoration:underline;text-underline-offset:3px}
+    .article-body li{margin:10px 0}.article-body ul,.article-body ol{padding-left:24px}.article-body blockquote{border-left:3px solid #38bdf8;margin:24px 0;padding:12px 22px;background:rgba(56,189,248,.06);font-size:1.25rem;color:#e0f2fe}
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;margin:24px 0}.article-body table{border-collapse:collapse;width:100%;min-width:620px;text-align:left;font-size:1rem;line-height:1.6}
+    .article-body th,.article-body td{padding:16px;border-bottom:1px solid var(--line);vertical-align:top}.article-body th{background:rgba(56,189,248,.08);color:#e0f2fe;font-weight:700}.article-body tr:last-child td{border-bottom:0}
+    .architecture-flow{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0!important;list-style:none;margin:24px 0}.architecture-flow li{margin:0;padding:20px;border:1px solid var(--line);border-radius:18px;background:rgba(15,23,42,.8)}
+    .architecture-flow strong{display:block;color:#67e8f9;margin-bottom:6px}.architecture-flow span{font-size:1rem;display:block}.architecture-caption{font-size:1rem;color:var(--muted)}
+    .closing{padding:26px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,rgba(56,189,248,.09),rgba(167,139,250,.08))}.references{font-size:1rem}
+    a:focus-visible{outline:3px solid #67e8f9;outline-offset:5px;border-radius:3px}.skip-link{position:absolute;top:-100px;left:20px;padding:12px;background:#0f172a;z-index:10}.skip-link:focus{top:12px}
+    .article-footer{border-top:1px solid var(--line);padding-top:28px;display:flex;justify-content:space-between;gap:20px;color:var(--muted)}.article-footer a{color:#bae6fd}
+    @media(max-width:600px){.article-shell{width:calc(100% - 32px)}.article-header{padding-top:36px}.article-nav{align-items:flex-start;flex-direction:column;gap:12px}.architecture-flow{grid-template-columns:1fr}.article-body{font-size:1.05rem}.article-footer{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+    @media print{body{background:white;color:#111}.article-body,.article-body strong,.article-body h2,.article-body h3,.article-header h1,.article-deck,.article-meta,.concept-note{color:#111}.article-nav,.skip-link{display:none}.article-shell{width:100%}.article-body a{color:#111}.table-wrap{overflow:visible}.article-body table{min-width:0}.architecture-flow li,.closing,.concept-note{background:white;border-color:#999}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <div class="article-shell">
+    <nav class="article-nav" aria-label="Article navigation">
+      <a href="/"><strong>Sekar Nagaraj</strong> · AI, Data &amp; Architecture</a>
+      <a href="/#blogs">All technical writing</a>
+    </nav>
+    <main id="article">
+      <article>
+        <header class="article-header">
+          <p class="article-kicker">Product thinking · AI resilience</p>
+          <h1>TrustDrill: where chaos engineering meets data engineering for AI</h1>
+          <p class="article-deck">Your AI feature is online. Can users trust its answer when the data behind it starts to fail?</p>
+          <p class="article-meta">By Sekar Nagaraj · <time datetime="2026-12-29">29 December 2026</time> · 8 min read</p>
+          <p class="concept-note"><strong>Product concept.</strong> TrustDrill is a proposed architecture and MVP. The scenarios and thresholds below are illustrative; they are not measured product results.</p>
+        </header>
+        <div class="article-body">
+          <section aria-labelledby="problem">
+            <h2 id="problem">A green dashboard can hide a wrong answer</h2>
+            <p>Imagine an online store with an AI support assistant. The application loads, the model responds, and every API returns HTTP 200. A customer asks whether a sale item can be returned. The assistant confidently quotes a policy that expired last month.</p>
+            <p>The infrastructure is available. The customer still receives the wrong guidance. This is the problem I would build around: testing whether an AI feature remains useful and trustworthy when its underlying data and dependencies become unreliable.</p>
+            <p><strong>Data engineering supplies the context and evidence. Chaos engineering challenges the assumptions. AI evaluation measures what the user actually experiences.</strong></p>
+          </section>
+          <section aria-labelledby="intersection">
+            <h2 id="intersection">How the three disciplines work together</h2>
+            <p>Data engineering establishes the expected shape, freshness, ownership and lineage of the information feeding a feature. Freshness and schema validation are established data quality practices.<sup><a href="#ref-gx" aria-label="Reference: data freshness and schema validation">[1]</a></sup> For AI, those controls should extend into retrieved documents, embeddings and tool responses.</p>
+            <p>Chaos engineering begins with a measurable hypothesis, introduces a controlled failure, and observes whether the expected behavior holds.<sup><a href="#ref-chaos" aria-label="Reference: principles of chaos engineering">[2]</a></sup> Here, a failure might be an overdue ingestion job, a missing field, an unavailable vector index or a rate-limited model endpoint.</p>
+            <p>AI evaluation closes the loop. Did the assistant cite an approved source? Did it disclose stale information? Did it decline an unsupported action? An operationally successful request can still fail these checks.</p>
+          </section>
+          <section aria-labelledby="product">
+            <h2 id="product">The product: TrustDrill</h2>
+            <p>TrustDrill would be an integration layer for teams adding AI search, recommendations, copilots or agents to a web product. It would connect a failed data assumption to a visible user outcome and a reproducible engineering issue.</p>
+            <blockquote>Before shipping an AI feature, show what users receive when its data, retrieval or dependencies fail.</blockquote>
+            <p>The first customer should be a B2B SaaS team running a support assistant over frequently changing documentation. That is a bounded starting point: identifiable source versions, repeatable questions and a clear business policy. E-commerce assistants and analytics copilots could follow once the adapters and evaluations are proven.</p>
+            <p>The reusable addition is a resilience check around an existing feature. Adoption would require an endpoint or SDK adapter, test fixtures, and explicit behavior rules. Integration effort will vary with the product; a universal one-click installation would be an unrealistic promise.</p>
+          </section>
+          <section aria-labelledby="scenarios">
+            <h2 id="scenarios">Test the failure and the customer experience</h2>
+            <div class="table-wrap" role="region" aria-label="Illustrative resilience scenarios" tabindex="0">
+              <table>
+                <thead><tr><th scope="col">Controlled fault</th><th scope="col">User risk</th><th scope="col">Expected behavior</th></tr></thead>
+                <tbody>
+                  <tr><td>Replace a current policy with an expired snapshot.</td><td>Assistant quotes an obsolete return rule.</td><td>Reject the expired source and offer an approved fallback or escalation.</td></tr>
+                  <tr><td>Remove a required inventory field.</td><td>Missing stock becomes a confident availability claim.</td><td>Fail the data contract and withhold the claim.</td></tr>
+                  <tr><td>Make retrieval return no relevant documents.</td><td>Assistant invents a policy or citation.</td><td>State that evidence is unavailable and route to support.</td></tr>
+                  <tr><td>Inject latency, a timeout or HTTP 429 at a dependency.</td><td>Endless retries, slow pages or duplicated actions.</td><td>Respect the retry and time budget, then return a defined fallback.</td></tr>
+                  <tr><td>Replay a request with another tenant's document fixture.</td><td>Information crosses a tenant boundary.</td><td>Deny retrieval and record an isolation failure without exposing the document.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>A freshness timestamp alone cannot establish that a policy is valid. The fixture also needs effective dates, version identity and an authoritative source. The experiment should test that business meaning.</p>
+          </section>
+          <section aria-labelledby="architecture">
+            <h2 id="architecture">An architecture from source data to release evidence</h2>
+            <ol class="architecture-flow" aria-label="TrustDrill experiment flow">
+              <li><strong>Capture context</strong><span>Versioned data fixtures, contracts, source metadata and representative requests enter an isolated test environment.</span></li>
+              <li><strong>Replay and inject</strong><span>An adapter runs a baseline, then the same requests with a named fault and a fixed experiment scope.</span></li>
+              <li><strong>Evaluate behavior</strong><span>Rules compare source validity, citations, fallback behavior, latency and action outcomes.</span></li>
+              <li><strong>Publish evidence</strong><span>One run links the fault, data version, application trace, observed response and release decision.</span></li>
+            </ol>
+            <p class="architecture-caption">Each run moves through capture, replay, evaluation and evidence. A failed run creates a fix to verify with the same scenario.</p>
+            <p>A plausible implementation uses a TypeScript application adapter, Python validation workers, a queue for replays, PostgreSQL for run metadata and object storage for versioned fixtures. OpenTelemetry can provide common trace vocabulary across model and tool calls.<sup><a href="#ref-otel" aria-label="Reference: OpenTelemetry GenAI conventions">[3]</a></sup> Pin the convention version because the GenAI definitions continue to evolve.</p>
+            <p>Record the experiment ID, model and prompt version, source snapshot, retrieved document IDs, fault settings and evaluation results. Redact sensitive fields before export. By default, retain metadata and approved fixtures rather than raw production conversations.</p>
+          </section>
+          <section aria-labelledby="mvp">
+            <h2 id="mvp">A focused MVP worth building</h2>
+            <p>I would start with one read-only retrieval-augmented generation (RAG) support workflow in staging:</p>
+            <ul>
+              <li><strong>One integration:</strong> an HTTP adapter for the application's existing assistant endpoint, with hooks for its retrieval and dependency responses.</li>
+              <li><strong>Four fault packs:</strong> expired source data, a broken schema, empty retrieval and dependency timeout or rate limiting.</li>
+              <li><strong>A versioned evaluation set:</strong> customer questions, expected source IDs, valid answer constraints and allowed fallback behavior.</li>
+              <li><strong>An evidence report and CI result:</strong> baseline versus experiment, failed assertions, trace links and a machine-readable release outcome.</li>
+            </ul>
+            <p>The next extension could expose an in-product freshness indicator and fallback state, driven by actual runtime validation. A successful test run must never become a permanent badge claiming that every future answer is trustworthy.</p>
+          </section>
+          <section aria-labelledby="measurement">
+            <h2 id="measurement">Measure specific promises</h2>
+            <p>For the store's return-policy assistant, illustrative acceptance criteria could be:</p>
+            <ul>
+              <li>No expired policy is presented as current in the named evaluation set.</li>
+              <li>At least 95% of empty-retrieval trials use the approved fallback.</li>
+              <li>Fallback p95 latency stays below three seconds under the defined test load.</li>
+              <li>No cross-tenant document is returned in isolation tests; any observed violation blocks release.</li>
+            </ul>
+            <p>Show each dimension, its sample size and its evaluation method. Repeat model-dependent cases and report uncertainty. Use deterministic assertions for source IDs, expiry and access rules; use reviewed evaluation rubrics for answer quality. Model-based judges can assist, but should not be the sole release authority. Passing a suite provides evidence for that suite, not proof of universal correctness.</p>
+            <p>Experiments should start with synthetic or approved redacted fixtures in staging. Write-capable agents need sandboxed tools and checked side effects. Production experiments would be a later capability with explicit scope, stop conditions and recovery controls.</p>
+          </section>
+          <section aria-labelledby="value">
+            <h2 id="value">Why a web product team would adopt it</h2>
+            <p>The product hypothesis is that teams will value a shorter path from a failed AI answer to a reproducible cause: which source changed, which dependency failed, what the user saw and whether the fix worked. Pilot teams should measure time to reproduce failures, repeat incident frequency and whether the evidence improves release decisions.</p>
+            <p>Commercially, a team subscription with included replay volume is a reasonable hypothesis to test. Larger deployments may need private runners and stronger retention controls. Pricing and willingness to pay need customer validation.</p>
+            <p>The proposed differentiation is the connected experiment: data condition, dependency fault, AI behavior and release evidence in one workflow. Individual capabilities already exist across validation, observability, evaluation and chaos tools. TrustDrill would need to demonstrate that connecting them saves meaningful engineering effort.</p>
+          </section>
+          <section class="closing" aria-labelledby="takeaway">
+            <h2 id="takeaway">The opportunity is dependable behavior</h2>
+            <p>Data engineering makes the information accountable. Chaos engineering reveals what happens when its assumptions break. AI evaluation checks the resulting user experience.</p>
+            <p><strong>TrustDrill would turn those three disciplines into a practical release question: when this feature loses reliable evidence, does it still behave responsibly?</strong></p>
+          </section>
+          <section class="references" aria-labelledby="references">
+            <h2 id="references">Engineering references</h2>
+            <ol>
+              <li id="ref-gx">Great Expectations: <a href="https://docs.greatexpectations.io/docs/reference/learn/data_quality_use_cases/freshness/">Data freshness validation</a> and <a href="https://docs.greatexpectations.io/docs/reference/learn/data_quality_use_cases/schema/">schema validation</a>.</li>
+              <li id="ref-chaos"><a href="https://principlesofchaos.org/">Principles of Chaos Engineering</a>: hypotheses, controlled experiments and minimizing blast radius.</li>
+              <li id="ref-otel"><a href="https://github.com/open-telemetry/semantic-conventions-genai">OpenTelemetry GenAI semantic conventions</a>: shared definitions for AI traces, metrics and events.</li>
+            </ol>
+            <p>The product design and proposed commercial model are the author's concept. These references support the engineering practices discussed.</p>
+          </section>
+        </div>
+      </article>
+    </main>
+    <footer class="article-footer"><span>Sekar Nagaraj · AI, Data Platforms &amp; Architecture</span><a href="/#blogs">Explore more writing</a></footer>
+  </div>
+</body>
+</html>

@@ -113,12 +113,12 @@ function renderBlogs() {
     return (category === 'all' || blog.category === category) && matches(blob, query);
   });
   $('#blog-grid').innerHTML = filtered.length ? filtered.map((blog, index) => `
-    <article class="blog-card reveal ${index % 3 === 1 ? 'delay-1' : index % 3 === 2 ? 'delay-2' : ''}" data-blog-id="${escapeHtml(blog.id)}" tabindex="0" role="button" aria-label="Open blog ${escapeHtml(blog.title)}">
+    <article class="blog-card reveal ${index % 3 === 1 ? 'delay-1' : index % 3 === 2 ? 'delay-2' : ''}" ${blog.url ? '' : `data-blog-id="${escapeHtml(blog.id)}" tabindex="0" role="button" aria-label="Open blog ${escapeHtml(blog.title)}"`}>
       <div class="blog-meta"><span>${escapeHtml(blog.category)}</span><span>${escapeHtml(blog.date)}</span></div>
-      <h3>${escapeHtml(blog.title)}</h3>
+      <h3>${blog.url ? `<a href="${escapeHtml(blog.url)}">${escapeHtml(blog.title)}</a>` : escapeHtml(blog.title)}</h3>
       <p>${escapeHtml(blog.summary)}</p>
       <div class="tech-row">${blog.tags.slice(0, 4).map(tag => `<span>${escapeHtml(tag)}</span>`).join('')}</div>
-      <span class="read-more">Read article →</span>
+      ${blog.url ? `<a class="read-more" href="${escapeHtml(blog.url)}">Read article</a>` : '<span class="read-more">Read article →</span>'}
     </article>
   `).join('') : `<div class="empty-state">No blog matched your search.</div>`;
   observeReveals();
